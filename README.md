@@ -125,7 +125,7 @@ Start a new conversation and send `Reply with OK`. Oathbreaker is also in the He
 OpenClaw connects through Oathbreaker's provider plugin:
 
 ```sh
-openclaw plugins install openclaw-oathbreaker
+openclaw plugins install clawhub:@jirwincline/openclaw-oathbreaker
 openclaw onboard --auth-choice oathbreaker-api-key
 openclaw infer model run --prompt "Reply with OK"
 ```
