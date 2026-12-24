@@ -1,7 +1,7 @@
 model = "oathbreaker-glm-5.3"
 model_provider = "oathbreaker"
-model_context_window = 131072
-model_auto_compact_token_limit = 91750
+model_context_window = 1048576
+model_auto_compact_token_limit = 734003
 
 [model_providers.oathbreaker]
 name = "Oathbreaker"

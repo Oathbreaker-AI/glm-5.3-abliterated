@@ -62,7 +62,7 @@ Output includes reasoning tokens. Cached input is billed at its rate only when a
 
 | Limit | `oathbreaker-glm-5.3` and `-flash` |
 |---|---|
-| Context window to plan with | 131,072 tokens, shared by input and requested output |
+| Context window to plan with | 1,048,576 tokens, shared by input and requested output |
 | Maximum output | 32,768 tokens per request, including reasoning |
 | Function calling | Up to 128 tool definitions |
 | Reasoning effort | `low`, `high` or `max` |
@@ -116,7 +116,7 @@ Outside any Hermes conversation, run `hermes model` and choose **Custom endpoint
 | API key | your key, at Hermes's masked prompt |
 | API mode | Chat Completions |
 | Model | `oathbreaker-glm-5.3` |
-| Context length | `131072` |
+| Context length | `1048576` |
 
 Start a new conversation and send `Reply with OK`. Oathbreaker is also in the Hermes plugin catalog: `hermes plugins install oathbreaker-provider` ([marketplace page](https://hermes-agent.nousresearch.com/marketplace/oathbreaker-provider)). Full guide: [oathbreaker.ai/agents#hermes](https://oathbreaker.ai/agents?utm_source=github&utm_medium=readme&utm_campaign=glm-5.3-abliterated&utm_content=hermes#hermes).
 
@@ -168,7 +168,7 @@ Not from here. GLM-5.3 is open-weight but very large: running it yourself means 
 A model modified to reduce learned refusal behavior, by editing the model rather than the prompt. It doesn't guarantee an answer to every request or a correct one, and it doesn't make the model smarter. [More in the guide](https://oathbreaker.ai/guides/abliterated-models?utm_source=github&utm_medium=readme&utm_campaign=glm-5.3-abliterated&utm_content=faq#the-word).
 
 **Which context window should my agent use?**
-131,072 tokens for both GLM models. `GET https://oathbreaker.ai/v1/models` reports it as `context_length` for every model.
+1,048,576 tokens for both GLM models (their full window since December 17, 2026). `GET https://oathbreaker.ai/v1/models` reports it as `context_length` for every model.
 
 **Who runs this?**
 Oathbreaker AI, operated by Formacha LLC. Oathbreaker runs the API gateway, accounts, keys and billing; it does not train the underlying model. Help: support@oathbreaker.ai (send the error message and request ID, never your key).
