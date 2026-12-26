@@ -22,6 +22,16 @@
           "limit": {
             "context": 1048576,
             "output": 32768
+          },
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
           }
         }
       }

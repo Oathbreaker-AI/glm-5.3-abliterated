@@ -66,9 +66,9 @@ Output includes reasoning tokens. Cached input is billed at its rate only when a
 | Maximum output | 32,768 tokens per request, including reasoning |
 | Function calling | Up to 128 tool definitions |
 | Reasoning effort | `low`, `high` or `max` |
-| Input / output | Text / text |
+| Input / output | Text / text. GLM-5.3 Flash also reads images: PNG, JPEG, WebP and GIF, up to 64 per request |
 
-The same key also reaches DeepSeek V4.1 Flash and Kimi K3.1 Pro. [Every model, price and limit](https://oathbreaker.ai/models?utm_source=github&utm_medium=readme&utm_campaign=glm-5.3-abliterated&utm_content=models).
+The same key also reaches GLM-5.4, DeepSeek V4.1 Flash, Kimi K3.1 Pro and Qwen 4. [Every model, price and limit](https://oathbreaker.ai/models?utm_source=github&utm_medium=readme&utm_campaign=glm-5.3-abliterated&utm_content=models).
 
 ## Claude Code
 
@@ -104,7 +104,7 @@ Check your version with `opencode --version`, then merge the matching file into 
 opencode run --model oathbreaker/oathbreaker-glm-5.3 "Reply with OK"
 ```
 
-Both files offer GLM-5.3 and GLM-5.3 Flash in OpenCode's model picker. Full guide, including the other models: [oathbreaker.ai/agents/opencode](https://oathbreaker.ai/agents/opencode?utm_source=github&utm_medium=readme&utm_campaign=glm-5.3-abliterated&utm_content=opencode).
+Both files offer GLM-5.3 and GLM-5.3 Flash in OpenCode's model picker. Image input is switched on for GLM-5.3 Flash, so you can attach a screenshot to it. Full guide, including the other models: [oathbreaker.ai/agents/opencode](https://oathbreaker.ai/agents/opencode?utm_source=github&utm_medium=readme&utm_campaign=glm-5.3-abliterated&utm_content=opencode).
 
 ## Hermes
 
@@ -176,7 +176,7 @@ Oathbreaker AI, operated by Formacha LLC. Oathbreaker runs the API gateway, acco
 ## How this repo is checked
 
 - **Every setup file is generated** from the same source as the setup pages on oathbreaker.ai, filled with the live configuration on 3 December 2026.
-- **`node scripts/verify.mjs`** (Node.js 22 or later, no dependencies, no key) reads each file and compares the model names, context windows, output limits and the price table above with the live `GET /v1/models`. The workflow in `.github/workflows/verify.yml` runs it on every push and every Monday.
+- **`node scripts/verify.mjs`** (Node.js 22 or later, no dependencies, no key) reads each file and compares the model names, context windows, output limits, image input and the price table above with the live `GET /v1/models`. The workflow in `.github/workflows/verify.yml` runs it on every push and every Monday.
 - **Wiring, checked with a deliberately invalid key** on 3 December 2026: Codex 0.173.0 and OpenCode 1.19.6 loaded these files, reached `https://oathbreaker.ai/v1` and got the API's own 401 "Provide a valid Oathbreaker API key." OpenCode listed both models from the file. The Messages endpoint Claude Code uses answered the same way to curl; Claude Code itself was not run.
 - **Not checked here:** a paid request, OpenCode 2.x, Hermes, OpenClaw, Windows.
 
