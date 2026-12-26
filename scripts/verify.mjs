@@ -13,23 +13,25 @@ const response = await fetch("https://oathbreaker.ai/v1/models", { signal: Abort
 if (!response.ok) throw new Error(`GET /v1/models answered HTTP ${response.status}`);
 const live = new Map((await response.json()).data.map(model => [model.id, model]));
 const model = id => live.get(id) ?? (fail(`${id} is not in the live model list`), null);
+const readsImages = entry => entry.architecture?.input_modalities?.includes("image") ?? false;
 
-// A JSON setup file's models: name -> { context, output }.
-function checkLimits(file, models) {
+// A JSON setup file's models: name -> { context, output, input types }.
+function checkLimits(file, models, inputs) {
   for (const [id, entry] of Object.entries(models)) {
     const current = model(id);
     if (!current) continue;
     if (entry.limit?.context !== current.context_length) fail(`${file}: ${id} context ${entry.limit?.context}, live ${current.context_length}`);
     if (entry.limit?.output !== current.max_output_tokens) fail(`${file}: ${id} output ${entry.limit?.output}, live ${current.max_output_tokens}`);
+    if ((inputs(entry) ?? []).includes("image") !== readsImages(current)) fail(`${file}: ${id} image input differs from the live list`);
   }
 }
 
 const openCode1 = JSON.parse(read("configs/opencode/opencode.json"));
-checkLimits("configs/opencode/opencode.json", openCode1.provider.oathbreaker.models);
+checkLimits("configs/opencode/opencode.json", openCode1.provider.oathbreaker.models, entry => entry.modalities?.input);
 if (openCode1.provider.oathbreaker.options.baseURL !== "https://oathbreaker.ai/v1") fail("configs/opencode/opencode.json: wrong baseURL");
 
 const openCode2 = JSON.parse(read("configs/opencode/opencode.v2.json"));
-checkLimits("configs/opencode/opencode.v2.json", openCode2.providers.oathbreaker.models);
+checkLimits("configs/opencode/opencode.v2.json", openCode2.providers.oathbreaker.models, entry => entry.capabilities?.input);
 if (openCode2.providers.oathbreaker.settings.baseURL !== "https://oathbreaker.ai/v1") fail("configs/opencode/opencode.v2.json: wrong baseURL");
 
 // Codex: the few keys this file sets, one per line.
